@@ -78,10 +78,8 @@ seed_queue(name, [{"key": "page-1", "payload": {"url": "...", "expected": 20}}, 
   proxies (10 static Mumbai IPs), **one proxy per worker**; the task gets it as `HTTPS_PROXY` / `HTTP_PROXY` (requests, httpx, curl
   use them by themselves) and `SCRAPE_PROXY` (for Playwright and other explicit proxy settings). No free proxy = the project waits.
   A family borrows at most 4 at once by default. This is the first choice for India-only sites. Details: [Proxies](/docs/17-proxies).
-- `set_pool(..., geo="IN")`: the target only answers from that country. Then the work goes **only** to the hub's pool servers in that
-  country (machines in India with their own IPs), never to GitHub runners, whose IPs are in the US/EU. `geo=""` clears it. Without
-  `geo` the work goes only to GitHub runners. Pool servers are few (10 worker processes on 5 Indian IPs as of 2026-10-30), so `geo` work runs
-  slower than GitHub work; it suits sites that refuse foreign IPs (most `.gov.in` / `.nic.in` portals).
+- `geo`: an old name; the hub stores it as `proxy`. For a site that refuses GitHub's runners (many `.gov.in` / `.nic.in`
+  portals), use `proxy="IN"`.
 
 ### The client in a task (`scrape_hub_client.HubClient`)
 
